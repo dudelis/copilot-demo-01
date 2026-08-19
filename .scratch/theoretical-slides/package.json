@@ -1,0 +1,13 @@
+{
+  "name": "fresenius-theoretical-slides",
+  "private": true,
+  "version": "1.0.0",
+  "description": "PowerPoint generator for the AI Agents in Practice theory section",
+  "scripts": {
+    "build": "node generate-deck.js",
+    "build:separate": "node generate-separate.js"
+  },
+  "dependencies": {
+    "pptxgenjs": "^4.0.1"
+  }
+}

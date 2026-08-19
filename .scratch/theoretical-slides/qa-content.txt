@@ -1,0 +1,238 @@
+<!-- Slide number: 1 -->
+
+![Droid standing in an enterprise control hangar as signals converge](Image0.jpg)
+Microsoft
+
+AI Agents in Practice: From Enterprise Challenge to Working Agent
+
+Konstantin Fukszon
+Cloud Solution Architect, Microsoft
+
+### Notes:
+Open by telling the audience that this session will build a working agent around a familiar workplace technology problem. The theory section provides only the mental model needed to judge the live build.
+
+Timing: 20 seconds.
+
+Transition: "Before we build anything, a quick introduction and one sentence on why agents matter now."
+
+Sources: None.
+
+<!-- Slide number: 2 -->
+
+Microsoft
+
+![Portrait of Konstantin Fukszon](Image0.jpg)
+Konstantin Fukszon
+
+Cloud Solution Architect at Microsoft
+Power Platform and AI Agents
+Copilot Studio | Microsoft Foundry | GitHub Copilot
+
+### Notes:
+Keep the introduction brief. Emphasize hands-on work across low-code and pro-code agent development and transition directly to the practical problem.
+
+Timing: 40 seconds.
+
+Transition: "The important change is not that AI can say more. It is that we increasingly expect it to help complete work."
+
+Sources: None.
+
+<!-- Slide number: 3 -->
+
+![Droid pausing before a glowing approval threshold](Image0.jpg)
+AI has learned to answer.
+
+The next challenge is helping it act reliably.
+
+### Notes:
+Explain that language generation alone does not complete business work. Reliable action requires context, tools, deterministic execution for known steps, and controls around consequential changes.
+
+Timing: 60 seconds.
+
+Transition: "That does not mean every automation should become an agent. We still need to choose the right execution model."
+
+Sources:
+- https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio#what-you-can-build
+- https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+
+<!-- Slide number: 4 -->
+Choose the Right Execution Model
+
+![Chatbot illustration](Image0.jpg)
+
+![Workflow illustration](Image1.jpg)
+
+![Agent illustration](Image2.jpg)
+
+Chatbot
+Workflow
+Agent
+Answers known questions
+Executes a known path
+Pursues a goal when the path may change
+
+Agents complement workflows; they do not replace them.
+
+### Notes:
+Use a chatbot when the primary problem is accessing known answers. Use a workflow when the path is known and repeatability matters. Use an agent when the goal is clear but the path depends on context. Most valuable enterprise solutions combine these modes.
+
+Timing: 90 seconds.
+
+Transition: "So what tells us that a problem actually deserves an agent?"
+
+Sources:
+- https://learn.microsoft.com/microsoft-copilot-studio/fundamentals-what-is-copilot-studio#what-you-can-build
+- https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview
+- https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+
+<!-- Slide number: 5 -->
+
+![Droid at a four-way junction with four signal beacons](Image0.jpg)
+
+Where Agents Earn Their Place
+
+Context is fragmented across systems
+The path changes from case to case
+
+Progress requires judgment
+Success can be measured by completed work
+
+Use an agent when the objective is clear, but the path is not.
+
+### Notes:
+The four signals are more useful than a generic catalog of agent ideas. A good use case is not merely conversational. It requires the agent to gather context, choose a path, make a bounded judgment, and produce a measurable result.
+
+Timing: 90 seconds.
+
+Transition: "Our demonstration starts with a problem that has all four characteristics."
+
+Sources: None.
+
+<!-- Slide number: 6 -->
+
+![Droid monitoring escalating alerts in a control room](Image0.jpg)
+
+Today's Enterprise Challenge
+Teams meetings are failing after a client update.
+The evidence is fragmented across:
+Support tickets
+
+Microsoft 365 service health
+
+Client rollout and device data
+
+Known-issue guidance
+
+Is this isolated disruption or an emerging enterprise incident?
+
+### Notes:
+Frame the problem as enterprise incident coordination, not merely technical diagnosis. The agent must determine scope, correlate timing and versions, distinguish service-side from client-side failure, and prepare the next action.
+
+The systems shown are conceptual enterprise sources. The demo implementation may use controlled synthetic equivalents when the corresponding external products are unavailable in the demo tenant.
+
+Timing: 90 seconds.
+
+Transition: "To handle this safely, the agent needs an operating model that makes control explicit."
+
+Sources: None.
+
+<!-- Slide number: 7 -->
+From Signals to Controlled Action
+
+Observe
+Agent: gathers evidence, reasons and recommends
+
+Learn
+
+Reason
+Human: authorizes consequential action
+
+![Close-up portrait of the droid, contemplative](Image0.jpg)
+
+Workflow: executes the approved steps reliably
+
+Feedback: improves instructions, tools and evaluation
+
+Act
+
+Propose
+
+Approve
+Observe -> Reason -> Propose -> Approve -> Act -> Learn
+
+Autonomy should expand only where evidence and controls justify it.
+
+### Notes:
+The agent can investigate broadly and recommend quickly, but a workflow should execute known operational steps. Human approval is appropriate where incorrect execution has material impact. Over time, evaluation evidence may justify changing that boundary.
+
+Timing: 2 minutes.
+
+Transition: "That operating model maps directly to a three-layer architecture."
+
+Sources:
+- https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/overview
+- https://learn.microsoft.com/microsoft-copilot-studio/workflows-experience/flows-overview
+
+<!-- Slide number: 8 -->
+Target Architecture
+
+![Droid's hand resting at a glowing archway threshold](Image0.jpg)
+
+Copilot Studio agent
+Instructions | skills | decision policy
+Reasoning
+
+Service health | support tickets | device data | operational guidance
+Grounding and tools
+Approve
+
+Human approval | incident workflow | Teams communication
+Controlled execution
+
+Reason broadly. Execute narrowly.
+
+### Notes:
+The reasoning layer interprets the request and selects tools. The grounding layer provides evidence and reusable capabilities. The execution layer contains deterministic, auditable actions. In the demo tenant, unavailable external systems can be represented by controlled synthetic data exposed through a small custom integration.
+
+Timing: 2 minutes.
+
+Transition: "Now we can define exactly what success looks like for the live build."
+
+Sources:
+- https://learn.microsoft.com/microsoft-copilot-studio/harnesses-overview
+- https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-available
+- https://learn.microsoft.com/microsoft-copilot-studio/agents-experience/tools-add-workflow
+
+<!-- Slide number: 9 -->
+
+![Droid presenting a glowing support-triage package](Image0.jpg)
+
+What We Will Build
+Workplace Support Triage Agent
+GitHub Issues stands in for enterprise ITSM. We will:
+Set role and boundaries with instructions
+
+1
+Read live tickets through GitHub MCP
+
+2
+Ground triage in the VPN guide + skill
+
+3
+Confirm the proposed ticket update
+
+4
+Run workflow: label, assign, notify Teams
+
+5
+
+Outcome: a raw support request becomes an assigned, actionable ticket.
+
+### Notes:
+Slide 8 showed the reusable architecture; this is its concrete implementation. We will create the Copilot Studio agent manually and add one capability at a time: instructions, the prepared GitHub MCP connection, the VPN Troubleshooting Guide, one triage skill, conversational confirmation, and a prepared workflow. GitHub Issues is a lightweight stand-in for an enterprise ITSM platform. The GitHub data, authenticated connections, workflow, assignee, and Teams destination are prepared beforehand so the live build stays focused on agent composition. The final workflow applies labels, adds the triage comment, assigns the ticket, and notifies Teams.
+
+Timing: 60 seconds.
+
+Transition: Switch directly to the live authoring environment: "Let's build it, one capability at a time."
+
+Sources: None.
