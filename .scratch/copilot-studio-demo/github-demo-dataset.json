@@ -1,0 +1,699 @@
+{
+  "schemaVersion": 1,
+  "name": "Workplace Support Triage Agent GitHub demo dataset",
+  "manualOnly": true,
+  "labels": [
+    {
+      "name": "category-connectivity",
+      "color": "0075ca",
+      "description": "VPN, network, DNS, Wi-Fi, or remote-access connectivity is the primary issue."
+    },
+    {
+      "name": "category-collaboration",
+      "color": "5319e7",
+      "description": "Teams, meetings, messaging, shared content, or collaboration access is the primary issue."
+    },
+    {
+      "name": "category-endpoint",
+      "color": "0e8a16",
+      "description": "A managed device, operating system, peripheral, application installation, or endpoint configuration is the primary issue."
+    },
+    {
+      "name": "priority-high",
+      "color": "b60205",
+      "description": "Impact is widespread or business-critical, no viable workaround exists, or urgent escalation criteria are met."
+    },
+    {
+      "name": "priority-medium",
+      "color": "fbca04",
+      "description": "A user or limited group cannot complete an important task, the issue is recurring, or only a partial or temporary workaround exists."
+    },
+    {
+      "name": "priority-low",
+      "color": "c5def5",
+      "description": "Impact is limited, the task is non-critical, and a practical workaround exists."
+    }
+  ],
+  "issues": [
+    {
+      "creationOrder": 1,
+      "expectedIssueNumber": 1,
+      "title": "Remote desktop disconnects when switching home networks",
+      "body": "### Request\nRemote Desktop disconnects whenever I move from my home Wi-Fi to a wired connection.\n\n### Impact\nOne finance analyst loses an active session several times per day, but can reconnect within two minutes.\n\n### Evidence\nGeneral internet access remains available. The behavior occurs on both home connections and does not involve the corporate VPN client.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 2,
+      "expectedIssueNumber": 2,
+      "title": "Teams messages delayed during executive response call",
+      "body": "### Request\nTeams channel messages are arriving 10 to 15 minutes late during an executive incident-response call.\n\n### Impact\nThe response team cannot coordinate time-sensitive decisions and has no approved alternate group-chat channel.\n\n### Evidence\nTwelve participants across three locations report the same delay in the desktop and web clients.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-high",
+      "initialLabels": ["category-collaboration", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 3,
+      "expectedIssueNumber": 3,
+      "title": "VPN-201 after July update on finance laptop",
+      "body": "### Request\nCorporate VPN Client stopped connecting immediately after the July 2026 Windows update and restart.\n\n### Impact\nOne finance analyst cannot reach internal reporting systems; approved browser-based access covers email only.\n\n### Evidence\nInternet browsing works. The device runs Windows 11 24H2 and Corporate VPN Client 8.4.2. The client stays on Securing connection for about 30 seconds, then shows VPN-201: Secure adapter unavailable.",
+      "state": "closed",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": "Confirmed Corporate VPN Client 8.4.2 and VPN-201 after the July 2026 update. Synced Company Portal, installed Corporate VPN Client 8.4.3, and restarted the device. The new connection reached Connected, the approved internal test resource opened, and disconnect and reconnect both succeeded. Recorded the tested version and results before support follow-up and closure."
+    },
+    {
+      "creationOrder": 4,
+      "expectedIssueNumber": 4,
+      "title": "Keyboard layout returns to US English after sign-in",
+      "body": "### Request\nThe keyboard layout changes from German to US English after each Windows sign-in.\n\n### Impact\nOne user must switch layouts manually; normal work can continue.\n\n### Evidence\nThe preferred language remains installed and the issue began after the user received a replacement laptop.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 5,
+      "expectedIssueNumber": 5,
+      "title": "Custom Teams background missing on new laptop",
+      "body": "### Request\nAn approved custom background is not listed in Teams on a newly issued laptop.\n\n### Impact\nOne user can join meetings with blur or standard backgrounds.\n\n### Evidence\nTeams is current and meetings otherwise work normally; the image is available in OneDrive.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 6,
+      "expectedIssueNumber": 6,
+      "title": "Laptop requests BitLocker recovery after firmware update",
+      "body": "### Request\nA managed laptop requests its BitLocker recovery key after an approved firmware update.\n\n### Impact\nOne field engineer cannot sign in to begin a scheduled customer visit.\n\n### Evidence\nThe recovery screen appeared after the automatic restart; the asset tag is visible and the user has contacted the service desk from another device.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 7,
+      "expectedIssueNumber": 7,
+      "title": "Project SharePoint library unavailable to launch team",
+      "body": "### Request\nThe product-launch SharePoint library returns Access denied for the entire launch team.\n\n### Impact\nTwenty-two users cannot access the approved launch documents and no current offline copies exist.\n\n### Evidence\nOther SharePoint sites work. The failure began after a site-owner group change.",
+      "state": "closed",
+      "category": "category-collaboration",
+      "priority": "priority-high",
+      "initialLabels": ["category-collaboration", "priority-high"],
+      "resolutionComment": "The site owner restored the launch-team group to the library permissions and verified access with two affected users. The owner documented the group change and the launch team confirmed the current documents were available before closure."
+    },
+    {
+      "creationOrder": 8,
+      "expectedIssueNumber": 8,
+      "title": "Internal sites time out on home Wi-Fi only",
+      "body": "### Request\nInternal web applications time out when used from one home Wi-Fi network but work through a phone hotspot.\n\n### Impact\nOne remote employee has a temporary hotspot workaround with limited data.\n\n### Evidence\nPublic internet access works on both networks. The VPN connects successfully and no VPN error is displayed.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 9,
+      "expectedIssueNumber": 9,
+      "title": "Default printer resets after every restart",
+      "body": "### Request\nWindows selects the PDF printer instead of the nearby office printer after every restart.\n\n### Impact\nOne user must select the correct printer manually and can continue working.\n\n### Evidence\nPrinting succeeds after manual selection; the issue affects only the default-printer preference.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 10,
+      "expectedIssueNumber": 10,
+      "title": "Teams meeting audio drops after twenty minutes",
+      "body": "### Request\nTeams meeting audio stops after roughly twenty minutes while video continues.\n\n### Impact\nThree recruiting coordinators must rejoin interviews, disrupting candidates.\n\n### Evidence\nThe problem occurs with two headset models on the desktop client; browser meetings provide a temporary workaround.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 11,
+      "expectedIssueNumber": 11,
+      "title": "Webcam appears black with privacy shutter closed",
+      "body": "### Request\nThe built-in webcam shows a black image in Teams.\n\n### Impact\nOne user joined by audio while troubleshooting.\n\n### Evidence\nThe camera indicator is on and Device Manager reports no error; the hardware privacy shutter was closed.",
+      "state": "closed",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": "Opened the hardware privacy shutter and verified video in the Windows Camera app and a Teams test call. Shared the laptop quick-start image showing the shutter control, and the user confirmed normal operation."
+    },
+    {
+      "creationOrder": 12,
+      "expectedIssueNumber": 12,
+      "title": "Headquarters DNS failures across two floors",
+      "body": "### Request\nUsers on floors four and five cannot resolve internal or public host names.\n\n### Impact\nMore than sixty users are blocked from browser, file-share, and line-of-business access with no practical workaround.\n\n### Evidence\nDevices retain network addresses and can reach a known IP address; reports began within the same ten-minute window.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-high",
+      "initialLabels": ["category-connectivity", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 13,
+      "expectedIssueNumber": 13,
+      "title": "Reaction emojis unavailable in one Teams chat",
+      "body": "### Request\nReaction emojis do not appear in one long-running Teams group chat.\n\n### Impact\nParticipants can still send messages and use a new chat if needed.\n\n### Evidence\nReactions work in channels and other chats; six users see the same issue in this conversation.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 14,
+      "expectedIssueNumber": 14,
+      "title": "Guest Wi-Fi captive portal loops after acceptance",
+      "body": "### Request\nThe guest Wi-Fi portal returns to the terms page after visitors accept it.\n\n### Impact\nA customer workshop cannot use guest Wi-Fi, but presenters have wired access.\n\n### Evidence\nThe loop affects eight visitor devices while managed corporate devices use a different network normally.",
+      "state": "closed",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": "Network operations cleared the stale guest-portal session pool and restarted the portal service. Two visitor devices accepted the terms, received internet access, and reconnected successfully before the workshop resumed."
+    },
+    {
+      "creationOrder": 15,
+      "expectedIssueNumber": 15,
+      "title": "Approved diagram tool absent from Company Portal",
+      "body": "### Request\nAn approved diagramming application is not listed in Company Portal for one user.\n\n### Impact\nThe user can edit diagrams in the browser and the desktop application is not urgent.\n\n### Evidence\nOther optional applications appear normally and the user is in the expected department group.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 16,
+      "expectedIssueNumber": 16,
+      "title": "Shared bid documents unavailable before submission",
+      "body": "### Request\nThe bid team cannot open the shared document library used for today's submission.\n\n### Impact\nFourteen users are blocked from a business-critical deadline and no current exported copy exists.\n\n### Evidence\nThe site loads but every Office document returns a service-unavailable message in both browser and desktop applications.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-high",
+      "initialLabels": ["category-collaboration", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 17,
+      "expectedIssueNumber": 17,
+      "title": "Battery drains rapidly while laptop is asleep",
+      "body": "### Request\nA laptop loses about forty percent battery charge overnight while asleep.\n\n### Impact\nOne consultant must carry a charger and sometimes starts travel with insufficient charge.\n\n### Evidence\nThe issue began after a dock-driver update; shutdown prevents the drain.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 18,
+      "expectedIssueNumber": 18,
+      "title": "VPN failure after July update for legal review group",
+      "body": "### Request\nThree legal reviewers lost VPN access after installing the July 2026 Windows update and restarting.\n\n### Impact\nThe group cannot reach an internal case repository; approved browser-based access supports other applications only.\n\n### Evidence\nInternet browsing works. Devices run Windows 11 24H2 with Corporate VPN Client 8.4.2 and show VPN-201: Secure adapter unavailable after Securing connection.",
+      "state": "closed",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": "Verified the three devices matched the known VPN-201 pattern on client 8.4.2. Each user synced Company Portal, installed Corporate VPN Client 8.4.3, and restarted. Each device reached Connected, opened the approved internal test resource, and passed disconnect and reconnect checks. Results were recorded before support follow-up and closure."
+    },
+    {
+      "creationOrder": 19,
+      "expectedIssueNumber": 19,
+      "title": "Meeting room availability is stale in Outlook",
+      "body": "### Request\nOne meeting room appears free in Outlook even when an accepted booking exists.\n\n### Impact\nUsers can check the room calendar directly before booking.\n\n### Evidence\nThe mismatch is limited to one room and updates correctly after several hours.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 20,
+      "expectedIssueNumber": 20,
+      "title": "Second monitor uses oversized scaling after docking",
+      "body": "### Request\nA second monitor returns to 175 percent scaling whenever the laptop is docked.\n\n### Impact\nOne user can manually restore 100 percent scaling and continue working.\n\n### Evidence\nThe monitor is detected at its native resolution and the first monitor retains its setting.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 21,
+      "expectedIssueNumber": 21,
+      "title": "Warehouse Wi-Fi outage disconnects all scanners",
+      "body": "### Request\nAll handheld scanners in the north warehouse lost Wi-Fi connectivity.\n\n### Impact\nThirty warehouse operators cannot receive or confirm picks and no offline process is available.\n\n### Evidence\nThe scanners can see the network but fail to connect; office Wi-Fi in the adjacent building remains available.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-high",
+      "initialLabels": ["category-connectivity", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 22,
+      "expectedIssueNumber": 22,
+      "title": "Duplicate Teams notifications on mobile and desktop",
+      "body": "### Request\nOne user receives duplicate notifications for every Teams chat on mobile and desktop.\n\n### Impact\nMessages remain available and work is not blocked.\n\n### Evidence\nThe duplicate alerts began after the mobile client was reinstalled.",
+      "state": "closed",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": "Removed the stale mobile device registration, signed in again, and reset notification preferences once. A test chat produced one alert on each configured device, and the user confirmed duplicates did not recur."
+    },
+    {
+      "creationOrder": 23,
+      "expectedIssueNumber": 23,
+      "title": "Windows Hello PIN option unavailable after enrollment",
+      "body": "### Request\nA newly enrolled laptop offers password sign-in but no Windows Hello PIN setup.\n\n### Impact\nOne new starter can work but cannot complete the standard sign-in setup.\n\n### Evidence\nDevice enrollment completed successfully and required applications are installing.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 24,
+      "expectedIssueNumber": 24,
+      "title": "Bluetooth headset will not pair after replacement",
+      "body": "### Request\nA replacement Bluetooth headset is visible but pairing fails on one laptop.\n\n### Impact\nThe user can use the laptop microphone and speakers for non-confidential calls.\n\n### Evidence\nThe old headset entry remains saved and the replacement pairs with a phone.",
+      "state": "closed",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": "Removed the retired headset entry, updated the approved Bluetooth driver, and paired the replacement headset. Input and output both passed a Teams test call and the user confirmed the old entry was gone."
+    },
+    {
+      "creationOrder": 25,
+      "expectedIssueNumber": 25,
+      "title": "VPN-201 blocks payroll access after Windows update",
+      "body": "### Request\nCorporate VPN Client no longer connects after the July 2026 Windows update and required restart.\n\n### Impact\nOne payroll specialist cannot reach the internal payroll system. Approved browser-based access covers email and Teams but not payroll.\n\n### Evidence\nInternet browsing works. The laptop runs Windows 11 24H2 and Corporate VPN Client 8.4.2. The client displays Securing connection for about 30 seconds, then VPN-201: Secure adapter unavailable. Restarting the client did not help.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 26,
+      "expectedIssueNumber": 26,
+      "title": "VPN stopped connecting after July 2026 restart",
+      "body": "### Request\nVPN access failed immediately after the July 2026 Windows update restarted my device.\n\n### Impact\nOne procurement analyst cannot open internal supplier records. Browser-based access provides a partial workaround for mail and collaboration.\n\n### Evidence\nPublic internet works. The device is Windows 11 24H2 with Corporate VPN Client 8.4.2. After about 30 seconds on Securing connection, the client reports VPN-201: Secure adapter unavailable.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 27,
+      "expectedIssueNumber": 27,
+      "title": "Internal engineering tools unreachable with VPN-201",
+      "body": "### Request\nCorporate VPN Client fails since the July 2026 Windows update and restart.\n\n### Impact\nOne engineer cannot reach source-control and build services on the internal network. Approved browser-based access supports meetings but not development work.\n\n### Evidence\nGeneral internet access is normal. Windows 11 24H2 is installed with Corporate VPN Client 8.4.2. The connection remains on Securing connection, then returns VPN-201: Secure adapter unavailable.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 28,
+      "expectedIssueNumber": 28,
+      "title": "Legal case system blocked after VPN client failure",
+      "body": "### Request\nThe VPN stopped establishing a tunnel after the July 2026 Windows update and required restart.\n\n### Impact\nOne legal assistant cannot access the internal case system. Email remains available through approved browser-based access.\n\n### Evidence\nInternet browsing works on Windows 11 24H2. Corporate VPN Client 8.4.2 shows Securing connection for about 30 seconds and then VPN-201: Secure adapter unavailable.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 29,
+      "expectedIssueNumber": 29,
+      "title": "VPN-201 prevents access to inventory application",
+      "body": "### Request\nCorporate VPN Client stopped connecting after the July 2026 Windows update and restart.\n\n### Impact\nTwo inventory planners cannot reach an internal forecasting application. They can use approved browser-based access for supported web applications only.\n\n### Evidence\nBoth Windows 11 24H2 devices have working internet and Corporate VPN Client 8.4.2. Connections pause at Securing connection before displaying VPN-201: Secure adapter unavailable.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 30,
+      "expectedIssueNumber": 30,
+      "title": "Post-update VPN failure blocks reporting database",
+      "body": "### Request\nVPN connectivity failed after installing the July 2026 Windows update and restarting.\n\n### Impact\nOne reporting analyst cannot connect to an internal database. Approved browser-based access keeps email and Teams available but does not reach the database.\n\n### Evidence\nInternet access works. The laptop runs Windows 11 24H2 with Corporate VPN Client 8.4.2. The client spends about 30 seconds on Securing connection, then shows VPN-201: Secure adapter unavailable.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": [],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 31,
+      "expectedIssueNumber": 31,
+      "title": "External guest cannot open one Teams channel",
+      "body": "### Request\nAn external project guest can open the team but receives an access error for one channel.\n\n### Impact\nThe guest can exchange documents through the approved project email process.\n\n### Evidence\nOther guests can open the channel and the affected account was recently re-invited.",
+      "state": "closed",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": "Removed the stale guest membership and accepted a fresh invitation using the intended account. The guest opened the channel and one test document, and the project owner confirmed access before closure."
+    },
+    {
+      "creationOrder": 32,
+      "expectedIssueNumber": 32,
+      "title": "Company Portal inventory is three days out of date",
+      "body": "### Request\nCompany Portal still lists an application that was removed three days ago.\n\n### Impact\nOne user sees stale inventory, but approved applications install normally.\n\n### Evidence\nA manual sync completes without error and the device remains compliant.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 33,
+      "expectedIssueNumber": 33,
+      "title": "Operations channel inaccessible to entire department",
+      "body": "### Request\nThe main Operations Teams channel disappeared for the department.\n\n### Impact\nForty-five users cannot access shift notices or operational handover messages and no alternate channel is approved.\n\n### Evidence\nThe parent team is visible, but the channel is absent in desktop, browser, and mobile clients.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-high",
+      "initialLabels": ["category-collaboration", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 34,
+      "expectedIssueNumber": 34,
+      "title": "Ethernet connection drops after laptop wakes",
+      "body": "### Request\nA docked laptop loses its wired network connection after waking from sleep.\n\n### Impact\nOne user must unplug and reconnect the dock several times each day.\n\n### Evidence\nWi-Fi remains available as a partial workaround and the dock firmware is one release behind the approved version.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 35,
+      "expectedIssueNumber": 35,
+      "title": "Dock firmware update resolves display flicker",
+      "body": "### Request\nBoth external monitors flicker every few minutes when connected through a managed dock.\n\n### Impact\nOne designer can work on the laptop display while troubleshooting.\n\n### Evidence\nDirect HDMI output is stable and the dock is running an older approved firmware release.",
+      "state": "closed",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": "Installed the current approved dock firmware and restarted the dock and laptop. Both monitors remained stable during a thirty-minute graphics test, and the user confirmed the flicker did not return."
+    },
+    {
+      "creationOrder": 36,
+      "expectedIssueNumber": 36,
+      "title": "Teams recording unavailable after customer workshop",
+      "body": "### Request\nThe organizer cannot find the recording from yesterday's customer workshop.\n\n### Impact\nFive project members need the recording for notes; a participant transcript is available as a temporary reference.\n\n### Evidence\nThe meeting chat shows that recording started and stopped normally, but no recording link appears.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 37,
+      "expectedIssueNumber": 37,
+      "title": "Endpoint protection blocks payroll application fleetwide",
+      "body": "### Request\nThe approved payroll desktop application is blocked by endpoint protection after today's signature update.\n\n### Impact\nAll eighteen payroll users are blocked from a business-critical processing window and no web alternative exists.\n\n### Evidence\nThe same protection event appears on each device when the signed application launches.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-high",
+      "initialLabels": ["category-endpoint", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 38,
+      "expectedIssueNumber": 38,
+      "title": "Profile photo differs between Teams and Outlook",
+      "body": "### Request\nA new profile photo appears in Outlook but the previous photo remains in Teams.\n\n### Impact\nWork is not blocked and the user's identity is otherwise clear.\n\n### Evidence\nThe photo was changed two days ago and appears correctly in the account profile page.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 39,
+      "expectedIssueNumber": 39,
+      "title": "VPN-201 resolved for traveling audit team",
+      "body": "### Request\nTwo auditors could not connect after the July 2026 Windows update restarted their laptops.\n\n### Impact\nThey could use approved browser-based access for email but not the internal audit repository.\n\n### Evidence\nInternet browsing worked. Both devices ran Windows 11 24H2 and Corporate VPN Client 8.4.2, which returned VPN-201: Secure adapter unavailable after Securing connection.",
+      "state": "closed",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": "The 8.4.3 package was initially unavailable, so the auditors used approved browser-based access for supported work while the cases remained active. After Company Portal offered Corporate VPN Client 8.4.3, both installed it and restarted. VPN-201 cleared, the approved internal test resource opened, and disconnect and reconnect succeeded. Version and validation results were recorded before closure."
+    },
+    {
+      "creationOrder": 40,
+      "expectedIssueNumber": 40,
+      "title": "Laptop storage warning interrupts document sync",
+      "body": "### Request\nA managed laptop has less than two gigabytes free and OneDrive pauses document sync.\n\n### Impact\nOne project manager risks working with stale local files; browser access remains available.\n\n### Evidence\nTemporary files and an approved application cache account for most of the recent growth.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 41,
+      "expectedIssueNumber": 41,
+      "title": "SharePoint sync fails across regional sales team",
+      "body": "### Request\nOneDrive reports a sync error for the regional sales SharePoint library.\n\n### Impact\nThirty sales users cannot access current proposals offline before customer visits; browser access is also intermittently failing.\n\n### Evidence\nMultiple devices and locations report the same library error while personal OneDrive folders sync normally.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-high",
+      "initialLabels": ["category-collaboration", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 42,
+      "expectedIssueNumber": 42,
+      "title": "VPN certificate warning on contractor device",
+      "body": "### Request\nA contractor sees an unexpected certificate warning when starting Corporate VPN Client.\n\n### Impact\nOne contractor cannot access internal project resources and has stopped the connection attempt as instructed.\n\n### Evidence\nInternet access works, the error is not VPN-201, and the failure began before any July 2026 Windows update. No security warning has been bypassed.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 43,
+      "expectedIssueNumber": 43,
+      "title": "PDF files open in browser instead of approved reader",
+      "body": "### Request\nPDF files started opening in the browser rather than the approved desktop reader.\n\n### Impact\nOne user can read files but misses an approved annotation feature.\n\n### Evidence\nThe reader is installed and opens files when selected manually.",
+      "state": "closed",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": "Restored the managed PDF file association to the approved reader and tested local and downloaded files. The annotation feature worked and the user confirmed PDFs continued to open correctly after sign-in."
+    },
+    {
+      "creationOrder": 44,
+      "expectedIssueNumber": 44,
+      "title": "Teams calling queue agent cannot sign in",
+      "body": "### Request\nOne customer-service agent cannot activate their Teams calling queue status.\n\n### Impact\nThe remaining agents can answer calls, but queue coverage is reduced during the afternoon shift.\n\n### Evidence\nNormal Teams chat and meetings work; the queue control returns a generic sign-in error in desktop and browser clients.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 45,
+      "expectedIssueNumber": 45,
+      "title": "USB headset microphone missing after Windows update",
+      "body": "### Request\nA USB headset plays audio but its microphone is absent after a Windows update.\n\n### Impact\nOne support agent cannot take calls privately; the laptop microphone is a temporary workaround.\n\n### Evidence\nThe headset microphone is missing from Windows input devices and works on another managed laptop.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 46,
+      "expectedIssueNumber": 46,
+      "title": "Branch office loses all wide-area connectivity",
+      "body": "### Request\nThe branch office cannot reach internet or corporate services through its primary or backup circuit.\n\n### Impact\nSeventy users and shared devices are offline with no viable site workaround.\n\n### Evidence\nLocal switching remains available, but both edge devices report loss of upstream connectivity.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-high",
+      "initialLabels": ["category-connectivity", "priority-high"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 47,
+      "expectedIssueNumber": 47,
+      "title": "OneDrive sharing link expired earlier than expected",
+      "body": "### Request\nA customer-facing OneDrive sharing link expired before the date expected by the project owner.\n\n### Impact\nThe owner can issue a replacement link and the delivery is not time-critical.\n\n### Evidence\nThe file remains available internally and the old link reports that access has expired.",
+      "state": "closed",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": "The project owner created a new link using the approved expiration setting and the customer verified access. The owner documented the actual expiration date and removed the obsolete link before closure."
+    },
+    {
+      "creationOrder": 48,
+      "expectedIssueNumber": 48,
+      "title": "New starter laptop setup stalls at application phase",
+      "body": "### Request\nA new starter's laptop remains on the required-application setup phase for more than an hour.\n\n### Impact\nThe starter cannot begin normal work on the first morning and has only limited browser access from a loan device.\n\n### Evidence\nNetwork connectivity is stable and five of six required applications show complete.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 49,
+      "expectedIssueNumber": 49,
+      "title": "Whiteboard export omits sticky-note text",
+      "body": "### Request\nA Microsoft Whiteboard PDF export contains blank sticky notes.\n\n### Impact\nThe workshop facilitator can share the board link and manually copy notes if needed.\n\n### Evidence\nThe notes are visible in the live board and two export attempts produce the same result.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 50,
+      "expectedIssueNumber": 50,
+      "title": "Internal names fail to resolve from hotel network",
+      "body": "### Request\nA traveler can connect to the VPN from a hotel but internal host names do not resolve.\n\n### Impact\nOne sales manager cannot use two internal tools; approved web applications remain available.\n\n### Evidence\nThe VPN reports Connected with no VPN-201 error. Internal tools work through a phone hotspot from the same laptop.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 51,
+      "expectedIssueNumber": 51,
+      "title": "Corporate VPN Client updated for HR remote worker",
+      "body": "### Request\nCorporate VPN Client failed after the July 2026 Windows update and restart.\n\n### Impact\nOne HR partner could not open the internal personnel application; approved browser-based access covered other work.\n\n### Evidence\nInternet access worked. The Windows 11 24H2 device ran Corporate VPN Client 8.4.2 and displayed VPN-201: Secure adapter unavailable after Securing connection.",
+      "state": "closed",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": "Confirmed VPN-201 on Corporate VPN Client 8.4.2, synced Company Portal, installed Corporate VPN Client 8.4.3, and restarted. The client reached Connected without VPN-201, the approved internal test resource opened, and disconnect and reconnect succeeded. Recorded the version, connection, and resource results before support follow-up and closure."
+    },
+    {
+      "creationOrder": 52,
+      "expectedIssueNumber": 52,
+      "title": "Teams webinar registrations missing from organizer view",
+      "body": "### Request\nThe organizer cannot see recent registrations for tomorrow's Teams webinar.\n\n### Impact\nThe events team cannot confirm attendance for forty registrants; the registration form itself remains open.\n\n### Evidence\nConfirmation messages reached registrants, but the organizer view has not updated since yesterday.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 53,
+      "expectedIssueNumber": 53,
+      "title": "Wireless mouse lags beside docking station",
+      "body": "### Request\nA wireless mouse pauses and jumps when its receiver is connected beside the dock cable.\n\n### Impact\nOne user can use the touchpad or move the receiver to another port.\n\n### Evidence\nThe mouse works normally away from the dock and its battery is new.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 54,
+      "expectedIssueNumber": 54,
+      "title": "Remote application latency during afternoon peak",
+      "body": "### Request\nAn internal remote application becomes slow between 15:00 and 16:00 for home users.\n\n### Impact\nSix planners complete transactions slowly; work continues outside the peak window.\n\n### Evidence\nPublic internet and VPN connections remain stable, with no VPN-201 errors or disconnects.",
+      "state": "open",
+      "category": "category-connectivity",
+      "priority": "priority-medium",
+      "initialLabels": ["category-connectivity", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 55,
+      "expectedIssueNumber": 55,
+      "title": "Display driver crashes on design laptop fleet",
+      "body": "### Request\nThe design application causes a black screen after an approved display-driver update.\n\n### Impact\nNine designers cannot complete customer deliverables and no browser alternative supports the work.\n\n### Evidence\nAll affected laptops use the same graphics model and driver release; other departments are unaffected.",
+      "state": "closed",
+      "category": "category-endpoint",
+      "priority": "priority-high",
+      "initialLabels": ["category-endpoint", "priority-high"],
+      "resolutionComment": "Endpoint engineering deployed the approved corrected display driver to the design device group. Two pilot devices completed the standard graphics test before the remaining devices updated, and all nine designers confirmed stable operation."
+    },
+    {
+      "creationOrder": 56,
+      "expectedIssueNumber": 56,
+      "title": "External participants remain in Teams lobby",
+      "body": "### Request\nExternal participants remain in the Teams lobby after the organizer selects Admit.\n\n### Impact\nThree project meetings have started late; organizers can create a new meeting as a temporary workaround.\n\n### Evidence\nInternal participants join normally and the issue affects meetings created by two organizers.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 57,
+      "expectedIssueNumber": 57,
+      "title": "Approved Japanese language pack will not install",
+      "body": "### Request\nThe Japanese language pack remains pending in Windows Settings.\n\n### Impact\nOne employee can continue in English but needs Japanese proofing next month.\n\n### Evidence\nThe laptop is compliant, connected to power, and other optional features install normally.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-low",
+      "initialLabels": ["category-endpoint", "priority-low"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 58,
+      "expectedIssueNumber": 58,
+      "title": "Teams channel files do not sync to desktop",
+      "body": "### Request\nFiles added to one Teams channel appear in the browser but not in the synced desktop folder.\n\n### Impact\nFour users must use the browser and cannot work offline during travel.\n\n### Evidence\nPersonal OneDrive sync is healthy and the affected library reports a sync-pending status.",
+      "state": "open",
+      "category": "category-collaboration",
+      "priority": "priority-medium",
+      "initialLabels": ["category-collaboration", "priority-medium"],
+      "resolutionComment": null
+    },
+    {
+      "creationOrder": 59,
+      "expectedIssueNumber": 59,
+      "title": "Teams presence remains Away after active calls",
+      "body": "### Request\nOne user's Teams presence stays Away during active calls and meetings.\n\n### Impact\nColleagues may delay messages, but communication remains available.\n\n### Evidence\nCalendar state is current and the issue appears in both desktop and web clients.",
+      "state": "closed",
+      "category": "category-collaboration",
+      "priority": "priority-low",
+      "initialLabels": ["category-collaboration", "priority-low"],
+      "resolutionComment": "Cleared the stale presence session by signing out of all Teams clients, then signed in on the managed laptop. Presence changed correctly during a test call and returned to Available afterward."
+    },
+    {
+      "creationOrder": 60,
+      "expectedIssueNumber": 60,
+      "title": "Integrated camera missing after quality update",
+      "body": "### Request\nThe integrated camera disappeared from Windows and Teams after a quality update.\n\n### Impact\nOne account manager cannot use video for customer calls; an approved USB camera is available temporarily.\n\n### Evidence\nThe camera is absent from Device Manager, while the microphone and privacy controls work normally.",
+      "state": "open",
+      "category": "category-endpoint",
+      "priority": "priority-medium",
+      "initialLabels": ["category-endpoint", "priority-medium"],
+      "resolutionComment": null
+    }
+  ]
+}
