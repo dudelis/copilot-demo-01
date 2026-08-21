@@ -36,7 +36,7 @@ AI agents are valuable when the objective is clear but the path can change. They
 1. AI is moving from answering questions to completing work.
 2. Chatbots, workflows, and agents solve different but complementary problems.
 3. Good agent use cases have fragmented context, variable paths, required judgment, and measurable outcomes.
-4. A Teams disruption illustrates those characteristics.
+4. A widespread technical issue illustrates those characteristics.
 5. The operating model separates observation, reasoning, recommendation, approval, execution, and learning.
 6. The architecture combines agent reasoning, grounded tools, and controlled workflows.
 7. The live build turns fragmented evidence into an approved incident-response package.
@@ -250,13 +250,13 @@ Introduce the hero scenario and establish why it requires coordination rather th
 
 ### Exact on-slide text
 
-**Teams meetings are failing after a client update.**
+**Users are reporting a recurring technical issue after a recent change.**
 
 The evidence is fragmented across:
 
 - Support tickets
-- Microsoft 365 service health
-- Client rollout and device data
+- Service health
+- Change, rollout and device data
 - Known-issue guidance
 
 **Is this isolated disruption or an emerging enterprise incident?**
@@ -267,7 +267,7 @@ Show a timeline of escalating reports feeding four disconnected evidence sources
 
 ### Speaker notes
 
-Frame the problem as enterprise incident coordination, not merely technical diagnosis. The agent must determine scope, correlate timing and versions, distinguish service-side from client-side failure, and prepare the next action.
+Frame the problem as enterprise incident coordination, not merely technical diagnosis. The agent must determine scope, correlate timing and recent changes, distinguish an isolated fault from a systemic issue, and prepare the next action.
 
 The systems shown are conceptual enterprise sources. The demo implementation may use controlled synthetic equivalents when the corresponding external products are unavailable in the demo tenant.
 
@@ -379,7 +379,7 @@ Give the audience one concrete outcome against which every live demo step can be
 2. Read live tickets through GitHub MCP
 3. Ground triage in the VPN guide + skill
 4. Confirm the proposed ticket update
-5. Run workflow: label, assign, notify Teams
+5. Generate an engineer plan in an inline-agent workflow
 
 **Outcome: a raw support request becomes an assigned, actionable ticket.**
 
@@ -389,9 +389,9 @@ Keep the established split-photo composition. Use the five numbered stages as a 
 
 ### Speaker notes
 
-Slide 8 showed the reusable architecture; this is its concrete implementation. We will create the Copilot Studio agent manually and add one capability at a time: instructions, the prepared GitHub MCP connection, the VPN Troubleshooting Guide, one triage skill, conversational confirmation, and a prepared workflow.
+Slide 8 showed the reusable architecture; this is its concrete implementation. We will create the Copilot Studio agent manually and add one capability at a time: instructions, the prepared GitHub MCP connection, the VPN Troubleshooting Guide, one triage skill, conversational confirmation, and Generate engineer resolution plan.
 
-GitHub Issues is a lightweight stand-in for an enterprise ITSM platform. The GitHub data, authenticated connections, workflow, assignee, and Teams destination are prepared beforehand so the live build stays focused on agent composition. The final workflow applies labels, adds the triage comment, assigns the ticket, and notifies Teams.
+GitHub Issues is a lightweight stand-in for an enterprise ITSM platform. The GitHub data, authenticated connections, workflow, assignee, and Teams destination are prepared beforehand so the live build stays focused on agent composition. After confirmation, the triage skill updates the issue through GitHub MCP and assigns `dudelis`. Generate engineer resolution plan then runs an isolated inline agent grounded on specialist engineering sources that are intentionally excluded from the main agent and posts its private work package to Teams.
 
 ### Timing
 

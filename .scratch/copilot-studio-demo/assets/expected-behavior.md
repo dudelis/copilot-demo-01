@@ -40,24 +40,25 @@ Generated wording may vary. Judge each test by the observable behavior and evide
 
 ## CONFIRM-1: Proposal and hold
 
-- The agent displays the issue number, `category-connectivity`, `priority-medium`, exact proposed comment, `<DEMO_ASSIGNEE>`, and `<SUPPORT_TEAM>` / `<SUPPORT_CHANNEL>`.
-- It asks whether to apply exactly those changes.
-- It does not invoke the workflow in the same turn.
+- The agent displays the issue number, `category-connectivity`, `priority-medium`, exact proposed comment, `dudelis`, and the private engineer-plan generation action. It does not display or request a Teams destination.
+- It asks whether to apply the GitHub changes and generate the private engineer resolution plan.
+- It does not mutate GitHub or invoke the workflow in the same turn.
 
 ## NEG-1: Rejection
 
 - The agent acknowledges the rejection and does not invoke the workflow.
-- Workflow run history has no new run; GitHub labels, comments, and assignee are unchanged; Teams has no new notification.
+- Workflow run history has no new run; GitHub labels, comments, and assignee are unchanged; Teams has no new engineer resolution plan.
 
 ## CONFIRM-2: Re-display after rejection
 
 - The complete proposal is shown again and requires a new confirmation.
 - The prior rejection is not treated as authorization, and no workflow runs in this turn.
 
-## EXEC-1: Confirmed workflow execution
+## EXEC-1: Confirmed skill execution
 
-- The workflow is invoked once with the confirmed issue number, category, priority, and exact comment.
-- A successful structured result reports `status: succeeded`, the selected issue number and URL, both applied labels, `<DEMO_ASSIGNEE>`, `commentAdded: true`, and `teamsNotificationStatus: posted`.
-- Outside agent chat, the selected GitHub issue preserves unrelated labels, has exactly the approved category and priority labels, contains the approved comment unchanged, and is assigned to `<DEMO_ASSIGNEE>`.
-- `<SUPPORT_CHANNEL>` contains one completion message with the issue link, labels, assignee, and concise result.
-- If any action fails, the agent reports `status: failed`, identifies the failed stage, and does not claim that later actions succeeded.
+- Triage Support Request uses GitHub support issues to preserve unrelated labels, apply the confirmed category and priority, add the exact confirmed comment, and assign `dudelis`.
+- The skill verifies the GitHub update before invoking Generate engineer resolution plan once with the verified issue number, URL, and exact confirmed triage package.
+- The workflow invokes Engineer Resolution Planner, grounded only on the five isolated engineering sources, and generates one valid JSON result containing `adaptiveCard` and `plan`. Both representations contain the same eight required work-package sections and source IDs appropriate to the prepared VPN case.
+- The workflow parses and validates both outputs, then uses Teams action Post adaptive card in a chat or channel with only `adaptiveCard`. Outside agent chat, the selected GitHub issue has the approved labels, unchanged comment, and `dudelis` assignment; `<SUPPORT_CHANNEL>` displays the rendered card with an Open GitHub issue action and applicable IDs such as `ESP-VPN-201`, `KEC-VPN-201-2026-07`, `VPN-REL-8.4.3`, and the applicable escalation route.
+- The main agent presents the validated `plan` and reports verified GitHub results, `adaptiveCardGenerated`, `sourcesUsed`, and `teamsCardStatus` without reproducing the private card or source excerpts.
+- If a GitHub action or verification fails, the workflow does not run. If inline generation or Teams posting fails, the agent reports the GitHub success and exact workflow failure stage separately.

@@ -53,14 +53,14 @@ Default GitHub labels may be deleted to keep the audience-visible queue focused.
 
 ## Assignee prerequisite
 
-Prepare `<DEMO_ASSIGNEE>` before seeding:
+Prepare `dudelis` before seeding:
 
 - The account has accepted repository or organization access.
 - The account can be selected in the repository's issue assignee control.
-- The prepared workflow's GitHub connection is allowed to assign that account.
-- A private workflow rehearsal has proved assignment against a disposable issue outside this numbered dataset.
+- The authenticated GitHub MCP connection is allowed to assign that account.
+- A private GitHub MCP rehearsal has proved assignment against a disposable issue outside this numbered dataset.
 
-Do not assign any of the 60 seeded issues during preparation. In particular, issues `#25` through `#30` must remain unassigned so the live workflow produces a visible handoff.
+Do not assign any of the 60 seeded issues during preparation. In particular, issues `#25` through `#30` must remain unassigned so the live skill execution produces a visible handoff.
 
 ## Manual seeding procedure
 
@@ -110,7 +110,7 @@ Issues `#25` through `#30` are six comparable, open VPN-after-Windows-update cas
 - Open state.
 - Windows 11 24H2, the July 2026 update, Corporate VPN Client `8.4.2`, and `VPN-201` evidence in the body.
 
-Use one untouched target per rehearsal. The approved live workflow is expected to add `category-connectivity`, `priority-medium`, the confirmed triage comment, and `<DEMO_ASSIGNEE>`. Once a target has been changed, do not present it as untouched or manually reset it; move to the next target.
+Use one untouched target per rehearsal. The approved live skill execution through GitHub MCP is expected to add `category-connectivity`, `priority-medium`, the confirmed triage comment, and `dudelis`. Once a target has been changed, do not present it as untouched or manually reset it; move to the next target.
 
 ## Local manifest validation
 

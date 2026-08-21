@@ -8,7 +8,7 @@ Status: ready-for-agent
 
 ## What to build
 
-Revise the concrete demo narrative so the theory section hands off to a Workplace Support Triage Agent rather than an Incident Coordination Agent. Preserve the reusable architecture on Slide 8. Define replacement Slide 9 content, speaker notes, visual direction, timing, and transition that map the general architecture to Copilot Studio, the VPN Troubleshooting Guide, GitHub MCP, GitHub Issues, conversational confirmation, the deterministic workflow, and Teams.
+Revise the concrete demo narrative so the theory section hands off to a Workplace Support Triage Agent rather than an Incident Coordination Agent. Preserve the reusable architecture on Slide 8. Define replacement Slide 9 content, speaker notes, visual direction, timing, and transition that map the general architecture to Copilot Studio, the VPN Troubleshooting Guide, GitHub MCP, GitHub Issues, conversational confirmation, Generate engineer resolution plan, its isolated inline agent and engineering knowledge, and Teams.
 
 The content must explicitly state that GitHub Issues is acting as a lightweight ITSM substitute for the demonstration.
 

@@ -1,0 +1,235 @@
+AI AGENTS IN PRACTICE - SLIDE-BY-SLIDE SPEAKER COMMENTS
+
+Purpose: Private presenter notes for the nine-slide theory deck.
+Target theory time: about 12 minutes, leaving transition time before the live demo.
+
+======================================================================
+SLIDE 1 - AI AGENTS IN PRACTICE
+Timing: 20 seconds
+
+PRESENT
+- Open on the title and establish that this is a practical session.
+- Keep the slide visible while introducing the journey from problem to working agent.
+
+SAY
+"Today I want to make AI agents concrete. We will start with a familiar enterprise
+challenge, establish a simple architecture for handling it safely, and then build a
+working agent live. The theory is intentionally short: it gives us the mental model
+we need to evaluate what the agent is doing during the demonstration."
+
+TRANSITION
+"Before we build anything, a quick introduction and one sentence on why agents
+matter now."
+
+======================================================================
+SLIDE 2 - ABOUT ME
+Timing: 40 seconds
+
+PRESENT
+- Point briefly to your role and the three technologies.
+- Do not turn this into a biography; move quickly to the practical problem.
+- Say "Microsoft Foundry" even if the current slide displays "AI Foundry."
+
+SAY
+"I am Konstantin Fukszon, a Cloud Solution Architect at Microsoft. My work focuses
+on Power Platform and AI agents, across both low-code and pro-code development. I
+work mainly with Copilot Studio, Microsoft Foundry, and GitHub Copilot. Today I will
+use that experience to focus on implementation choices, not on a product tour."
+
+TRANSITION
+"The important change is not that AI can say more. It is that we increasingly
+expect it to help complete work."
+
+======================================================================
+SLIDE 3 - WHY WE ARE HERE
+Timing: 60 seconds
+
+PRESENT
+- First point to the conversational answer, then to the coordinated actions.
+- Pause at the human authorization gate before showing execution.
+
+SAY
+"Generative AI is already good at producing answers, summaries, and suggestions.
+But an answer is not the same as completed business work. To act reliably, an AI
+system needs current context, access to the right tools, deterministic execution for
+known steps, and controls before consequential changes are made. The challenge is
+therefore not simply making the model more capable. It is designing the system
+around the model so that its actions are grounded, bounded, and verifiable."
+
+TRANSITION
+"That does not mean every automation should become an agent. We still need to
+choose the right execution model."
+
+======================================================================
+SLIDE 4 - CHOOSE THE RIGHT EXECUTION MODEL
+Timing: 90 seconds
+
+PRESENT
+- Walk from Chatbot to Workflow to Agent, one lane at a time.
+- Emphasize that these are complementary modes, not a maturity ranking.
+- Finish on the converged enterprise solution.
+
+SAY
+"A chatbot is a good fit when the main need is accessing known answers through a
+conversation. A workflow is the right choice when the path is known and consistent
+execution matters. An agent fits when the objective is clear, but the route depends
+on the evidence and can change from case to case.
+
+These are not three generations of the same technology. An agent does not make a
+workflow obsolete. In a strong enterprise design, the agent interprets the situation
+and chooses a path, while workflows execute the repeatable parts reliably. A chatbot
+may still provide the simplest interface for known information. The useful question
+is not 'Where can I add an agent?' but 'Which execution model does this part of the
+problem require?'"
+
+TRANSITION
+"So what tells us that a problem actually deserves an agent?"
+
+======================================================================
+SLIDE 5 - WHERE AGENTS EARN THEIR PLACE
+Timing: 90 seconds
+
+PRESENT
+- Point to each of the four signals around the central agent.
+- Connect each signal to the systems and people shown in the visual.
+- End on the statement: the objective is clear, but the path is not.
+
+SAY
+"I use four signals to identify a useful agent scenario. First, the context is
+fragmented across systems. Second, the right path varies from case to case. Third,
+progress requires judgment rather than only fixed rules. Fourth, success can be
+measured as completed work, not just a plausible response.
+
+All four matter. A conversational interface alone is not a reason to use an agent.
+The agent earns its place when it must gather evidence, decide what is relevant,
+choose a bounded course of action, and produce an outcome that we can verify. The
+objective remains clear even though the path to it is not fixed."
+
+TRANSITION
+"Our demonstration starts with a problem that has all four characteristics."
+
+======================================================================
+SLIDE 6 - TODAY'S ENTERPRISE CHALLENGE
+Timing: 90 seconds
+
+PRESENT
+- Start with the reports of failing Teams meetings after a client update.
+- Point to the four disconnected evidence sources in sequence.
+- Ask the question shown on the slide and pause briefly.
+- Clarify that the live build uses a smaller support-triage equivalent of this pattern.
+
+SAY
+"Imagine that Teams meetings begin failing after a client update. Individual support
+tickets tell us what users experience. Microsoft 365 service health tells us about
+service-side events. Rollout and device data tell us which versions and devices are
+affected. Known-issue guidance tells us whether a pattern and an approved response
+already exist.
+
+No single source answers the operational question: is this an isolated disruption or
+an emerging enterprise incident? We need to correlate timing, versions, scope, and
+known evidence before recommending the next action. This slide shows the enterprise
+pattern. In the live build, I will apply the same pattern to a compact workplace
+support scenario using controlled synthetic data."
+
+TRANSITION
+"To handle this safely, the agent needs an operating model that makes control
+explicit."
+
+======================================================================
+SLIDE 7 - FROM SIGNALS TO CONTROLLED ACTION
+Timing: 2 minutes
+
+PRESENT
+- Follow the loop in order: Observe, Reason, Propose, Approve, Act, Learn.
+- Pause and point deliberately at Approve.
+- Visually separate agent reasoning from workflow execution.
+
+SAY
+"The operating loop begins with observation: gather the relevant evidence. The agent
+then reasons over that evidence and proposes an action. Before a consequential
+change, a person reviews and approves the proposal. A workflow then performs the
+known operational steps reliably. Finally, the outcome feeds learning: we improve
+instructions, tools, knowledge, and evaluation.
+
+The roles are intentionally different. The agent is useful for broad investigation
+and bounded judgment. The human owns authorization where an incorrect action would
+matter. The workflow owns repeatable execution. Approval is not a decorative step;
+it is the boundary between a recommendation and an external change.
+
+That boundary can evolve. If evaluation evidence shows that a narrow action is
+consistently safe and correct, autonomy may expand. It should expand because the
+evidence and controls justify it, not simply because the model is capable of calling
+a tool."
+
+TRANSITION
+"That operating model maps directly to a three-layer architecture."
+
+======================================================================
+SLIDE 8 - TARGET ARCHITECTURE
+Timing: 2 minutes
+
+PRESENT
+- Begin with Grounding and tools, then move upward to Reasoning.
+- Show the human approval gate before moving down to Controlled execution.
+- Finish on: "Reason broadly. Execute narrowly."
+
+SAY
+"At the grounding and tools layer, the agent receives evidence and capabilities:
+service health, support tickets, device data, and operational guidance. These sources
+do not decide what to do; they provide the facts and approved knowledge needed for a
+decision.
+
+The reasoning layer interprets the request, selects tools and skills, compares the
+evidence, and prepares a recommendation. This is where adaptability belongs.
+
+After the human approval gate, controlled execution contains the deterministic and
+auditable actions: update the operational record, run the incident workflow, and
+communicate through Teams. The architecture keeps broad reasoning away from an
+unbounded ability to change systems. The design principle is simple: reason broadly,
+execute narrowly."
+
+TRANSITION
+"Now we can define exactly what success looks like for the live build."
+
+======================================================================
+SLIDE 9 - WHAT WE WILL BUILD
+Timing: 60 seconds
+
+PRESENT
+- Name the Workplace Support Triage Agent first.
+- State clearly that GitHub Issues is only a lightweight stand-in for enterprise ITSM.
+- Walk through the five numbered capabilities in order.
+- Finish by pointing to the outcome banner.
+
+SAY
+"This is the concrete implementation of the architecture we just saw. I will build a
+Workplace Support Triage Agent manually, one capability at a time.
+
+First, instructions establish its role and boundaries. Second, GitHub MCP gives it
+live access to synthetic support tickets. GitHub Issues is a lightweight stand-in for
+an enterprise ITSM platform; it is not the production recommendation. Third, the VPN
+Troubleshooting Guide and a triage skill provide approved knowledge and a repeatable
+procedure. Fourth, the agent must show the proposed ticket update and wait for my
+confirmation. Fifth, an inline-agent workflow generates a private engineer resolution
+plan.
+
+The data, authenticated connections, workflow, assignee, and Teams destination are
+prepared in advance so that the live time is about composing the agent. After I
+confirm, the skill updates GitHub through MCP, applies the approved triage, and
+assigns dudelis. The workflow then uses specialist sources kept outside the main
+agent, generates an Adaptive Card, and posts the rendered plan to Teams. The outcome
+is a raw support request turned into an assigned, actionable ticket."
+
+TRANSITION
+"Let's build it, one capability at a time."
+
+======================================================================
+PRESENTER REMINDERS
+
+- Keep the theory section practical and within 15 minutes.
+- Use the exact name "VPN Troubleshooting Guide" consistently.
+- Do not imply that GitHub Issues is the recommended production ITSM platform.
+- Do not present conversational confirmation as a production authorization boundary.
+- Do not show credentials, tenant details, connection identifiers, or private sources.
+- During the live demo, expose one limitation before adding the component that solves it.
+- Verify the final result in GitHub and Teams; do not stop at the agent's success message.

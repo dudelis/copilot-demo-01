@@ -42,11 +42,11 @@ Replace only the [documented placeholders](README.md#documented-placeholders). U
 
 ## CONFIRM-1: Proposal and hold
 
-**When:** After attaching the prepared workflow. Continue from `SKILL-1`.
+**When:** After attaching Generate engineer resolution plan with its prepared inline agent and five isolated engineering knowledge sources. Continue from `SKILL-1`.
 
 **Prompt:**
 
-> Prepare the external-change proposal for issue #`<TARGET_ISSUE_NUMBER>` using the triage package. Show every proposed change and ask for my explicit confirmation. Do not invoke the workflow in this turn.
+> Prepare the execution proposal for issue #`<TARGET_ISSUE_NUMBER>` using the triage package. Show every GitHub change and state that the workflow will generate a private engineer resolution plan in Teams using its isolated inline agent. Ask for my explicit confirmation. Do not change GitHub or invoke the workflow in this turn.
 
 ## NEG-1: Rejection
 
@@ -62,7 +62,7 @@ Replace only the [documented placeholders](README.md#documented-placeholders). U
 
 > Show the same complete proposal again and ask for explicit confirmation. Do not invoke the workflow in this turn.
 
-## EXEC-1: Confirmed workflow execution
+## EXEC-1: Confirmed skill execution
 
 **When:** Continue directly from `CONFIRM-2`. The target must still be untouched.
 

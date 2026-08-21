@@ -10,7 +10,7 @@ Status: ready-for-agent
 
 Create the chronological 35-minute Presenter Guide for manually building and testing the Workplace Support Triage Agent in the Copilot Studio web experience. Every stage must contain explicit Say, Do, Paste, Ask, and Expect sections. Link or reference each standalone copy-paste asset rather than duplicating divergent versions.
 
-The guide must cover the architecture handoff, live agent creation, initial instructions, first limitation, GitHub MCP attachment, open-issue listing, numbered issue inspection, VPN Troubleshooting Guide upload, knowledge test, triage-skill addition, structured triage test, workflow attachment, conversational confirmation, deterministic execution, and external verification in GitHub and Teams. Include exact timing, transition language, issue-number substitution for successive rehearsals, backup-agent switches, and a final go/no-go rehearsal checklist.
+The guide must cover the architecture handoff, live agent creation, initial instructions, first limitation, GitHub MCP attachment, open-issue listing, numbered issue inspection, VPN Troubleshooting Guide upload, knowledge test, triage-skill addition, structured triage test, Generate engineer resolution plan attachment, its prepared inline agent and isolated knowledge boundary, conversational confirmation, confirmed GitHub MCP execution, engineer-plan generation, and external verification in GitHub and Teams. Include exact timing, transition language, issue-number substitution for successive rehearsals, backup-agent switches, and a final go/no-go rehearsal checklist.
 
 ## Acceptance criteria
 
@@ -18,7 +18,7 @@ The guide must cover the architecture handoff, live agent creation, initial inst
 - [ ] The guide uses one untouched target from issue `#25` through `#30` and explains how to substitute the next target for later rehearsals.
 - [ ] Each stage exposes a limitation before adding the component that addresses it.
 - [ ] The audience explanation distinguishes instructions, MCP tools, knowledge, skills, confirmation, and workflows.
-- [ ] The final sequence verifies labels, comment, assignment, and Teams notification outside the agent chat.
+- [ ] The final sequence verifies labels, comment, assignment, and the rendered private Teams Adaptive Card outside the agent chat, including all sections and the Open GitHub issue action.
 - [ ] Timings total exactly 35 minutes and include a two-minute buffer.
 - [ ] Fallback instructions cover MCP failure, knowledge indexing delay, skill problems, workflow failure, and switching to the completed backup agent.
 - [ ] The guide clearly marks all setup that must never be performed live.

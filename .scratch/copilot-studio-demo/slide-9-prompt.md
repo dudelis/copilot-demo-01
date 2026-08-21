@@ -1,18 +1,13 @@
-# Prompt: Build Slide 9 — "What We Will Build"
+# Slide 9 content brief — "What We Will Build"
 
-> Reusable prompt for a later session. Hand this to the agent when you are ready to
-> (re)generate Slide 9 of the theory deck. Do not run it now.
+> Content reference only. The combined deck generator is intentionally not part of this repository.
 
 ## Task
 
-Rewrite **Slide 9** of the presentation so it introduces the concrete demo that follows
-the theory section. Slide 9 is the ~60-second bridge from the reusable architecture on
-Slide 8 to live authoring in Copilot Studio. Edit the slide source and its content brief
-only; regenerate the deck artifacts; do not touch any other slide.
-
-- Slide source: `.scratch/theoretical-slides/generate-deck.js` (`addSlide9`)
-- Content brief (source of truth for wording): `.scratch/theoretical-slides/spec.md`, "Slide 9 - What We Will Build"
-- Build command: `node generate-deck.js` from `.scratch/theoretical-slides`
+Use this wording when manually updating **Slide 9** of the presentation. Slide 9 is the
+~60-second bridge from the reusable architecture on Slide 8 to live authoring in
+Copilot Studio. The source of truth is `.scratch/theoretical-slides/spec.md`,
+"Slide 9 - What We Will Build".
 
 ## Required content
 
@@ -31,7 +26,7 @@ only; regenerate the deck artifacts; do not touch any other slide.
 | 2 | Read live tickets through GitHub MCP | Grounding / tools | Microsoft blue |
 | 3 | Ground triage in the VPN guide + skill | Grounding / procedure | Microsoft blue |
 | 4 | Confirm the proposed ticket update | Human control | Red |
-| 5 | Run workflow: label, assign, notify Teams | Deterministic execution | Green |
+| 5 | Generate an engineer plan in an inline-agent workflow | Controlled execution | Green |
 
 Each step is a numbered badge plus a short verb-first label.
 
@@ -44,10 +39,10 @@ Each step is a numbered badge plus a short verb-first label.
 ## Speaker notes (must convey)
 
 - This is the concrete implementation of the Slide 8 architecture.
-- The agent is built manually, one capability at a time: instructions -> GitHub MCP -> VPN Troubleshooting Guide -> triage skill -> conversational confirmation -> workflow.
+- The agent is built manually, one capability at a time: instructions -> GitHub MCP -> VPN Troubleshooting Guide -> triage skill -> conversational confirmation -> Generate engineer resolution plan.
 - GitHub Issues is a lightweight stand-in for an enterprise ITSM platform.
 - Data, connections, workflow, assignee, and Teams destination are prepared beforehand; live time is spent on agent composition.
-- Final workflow applies labels, adds the triage comment, assigns the ticket, notifies Teams.
+- After confirmation, the skill updates GitHub through MCP and assigns `dudelis`; Generate engineer resolution plan runs an isolated inline agent grounded on specialist sources excluded from the main agent, generates Adaptive Card JSON, and posts the rendered card to Teams.
 - Timing: 60 seconds. Transition line: "Let's build it, one capability at a time."
 
 ## Hard constraints
@@ -58,9 +53,8 @@ Each step is a numbered badge plus a short verb-first label.
 - No secrets, tenant identifiers, or product claims beyond the ITSM-substitute framing.
 - Keep each step's text and colors together in one object (no parallel text/color arrays).
 
-## Validation before done
+## Content checks
 
-- Rebuild the full deck with `SLIDE_NUMBER`, `SLIDE_COUNT`, and `OUTPUT_FILE` unset so the combined nine-slide deck is produced (not a single-slide build).
-- Extract deck text/notes and confirm no stale "incident coordination" wording remains.
-- Confirm rendered Slide 8 is pixel-identical to the pre-change render at 1280x720.
-- Do a fresh visual pass on Slide 9: contrast, wrapping, spacing, and color consistency with Slide 8.
+- Confirm no stale "incident coordination" wording remains.
+- Keep Slide 8 unchanged.
+- Check Slide 9 contrast, wrapping, spacing, and color consistency with Slide 8.
